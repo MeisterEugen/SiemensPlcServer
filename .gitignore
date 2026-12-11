@@ -7,3 +7,6 @@ obj/SiemensPlcServer.csproj.nuget.g.props
 obj/SiemensPlcServer.csproj.nuget.dgspec.json
 obj/project.nuget.cache
 obj/project.assets.json
+bin/
+bin/Debug
+obj/

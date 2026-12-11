@@ -78,9 +78,8 @@ public sealed class PlcConnection : IAsyncDisposable
             return _handler;
         }
 
-        _log.LogInformation("ПЛК: Api.Login {User}@{Ip}", _opt.Username, _opt.IpAddress);
-        _handler = await _factory.GetApiHttpClientRequestHandlerAsync(
-            _opt.IpAddress, _opt.Username, _opt.Password, ct);
+        _log.LogInformation("ПЛК: Api.Login {User}@{Endpoint}", _opt.Username, _opt.Endpoint);
+        _handler = await _factory.GetApiHttpClientRequestHandlerAsync(_opt.Endpoint, _opt.Username, _opt.Password, ct);
         _lastUsedUtc = DateTime.UtcNow;
         _log.LogInformation("ПЛК: сессия установлена");
         return _handler;
