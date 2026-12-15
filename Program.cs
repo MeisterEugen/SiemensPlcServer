@@ -3,11 +3,21 @@ using SiemensPlcServer.BackgroundServices;
 using SiemensPlcServer.Hubs;
 using SiemensPlcServer.Models;
 using SiemensPlcServer.Services;
+using Microsoft.EntityFrameworkCore;
+using SiemensPlcServer.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<PlcOptions>(builder.Configuration.GetSection(PlcOptions.Section));
 builder.Services.Configure<TelemetryOptions>(builder.Configuration.GetSection(TelemetryOptions.Section));
+
+var cs = builder.Configuration.GetConnectionString("PlcDb")
+         ?? throw new InvalidOperationException("Не задана ConnectionStrings:PlcDb");
+
+// Фабрика: все потребители — singleton/hosted
+builder.Services.AddDbContextFactory<PlcDbContext>(o =>
+    o.UseNpgsql(cs, npg => npg.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null))
+     .EnableDetailedErrors(builder.Environment.IsDevelopment()));
 
 // UDP-раскладка пакетов
 builder.Services.AddSingleton(sp =>
